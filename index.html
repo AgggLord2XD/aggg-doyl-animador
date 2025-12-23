@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Inscrição Roblox</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap');
+
+:root {
+  --bg: #e3e3e3;
+  --card: #ffffff;
+  --text: #111;
+  --primary: #00b06f;
+  --border: #cfcfcf;
+}
+
+body.dark {
+  --bg: #121212;
+  --card: #1f1f1f;
+  --text: #ffffff;
+  --border: #333;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: 'Montserrat', sans-serif;
+  color: var(--text);
+}
+
+header {
+  background: #111;
+  color: white;
+  padding: 14px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.logo {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.container {
+  max-width: 420px;
+  margin: 30px auto;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 22px;
+  border: 1px solid var(--border);
+}
+
+label {
+  font-weight: bold;
+  margin-top: 12px;
+  display: block;
+}
+
+input, select {
+  width: 100%;
+  padding: 11px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+body.dark input,
+body.dark select {
+  background: #2a2a2a;
+  color: white;
+}
+
+input[type="file"] {
+  border: none;
+}
+
+.theme-btn {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  border-radius: 10px;
+  cursor: pointer;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 15px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.success {
+  display: none;
+  text-align: center;
+}
+
+.success h2 {
+  color: var(--primary);
+}
+</style>
+</head>
+
+<body>
+<header>🎮 Inscrição – Animador Roblox</header>
+
+<div class="container" id="formContainer">
+
+<div class="logo">AIS TEAM</div>
+
+<button class="theme-btn" onclick="toggleTheme()">Alternar Tema</button>
+
+<form onsubmit="enviar(); return false;">
+
+<label>Função</label>
+<select id="funcao" required>
+  <option value="Nenhum">Nenhum</option>
+  <option value="Animador">Animador</option>
+</select>
+
+<label>Nome</label>
+<input type="text" id="nome" required>
+
+<label>E-mail</label>
+<input type="email" id="email" required placeholder="email@seuemail.com">
+
+<label>Número de Telefone</label>
+<div style="display:flex; gap:6px;">
+  <input type="text" value="+55" disabled style="width:60px; text-align:center;">
+  <input
+    type="text"
+    id="telefone"
+    required
+    placeholder="11912345678"
+    pattern="\d{11}"
+    inputmode="numeric">
+</div>
+
+<label>Nick do Roblox</label>
+<input type="text" id="roblox" required placeholder="@SeuNick">
+
+<label>Vídeo mostrando seu trabalho</label>
+<input type="file" id="video" accept="video/*" required>
+
+<label>Enviar para:</label>
+<input type="radio" name="destino" value="aggg.contato@gmail.com" checked>
+aggg.contato@gmail.com<br>
+<input type="radio" name="destino" value="doylofc@gmail.com">
+doylofc@gmail.com
+
+<button class="submit-btn" type="submit">Enviar Inscrição</button>
+</form>
+</div>
+
+<div class="container success" id="successBox">
+<h2>✅ Inscrição enviada!</h2>
+<p>Seu aplicativo de e-mail foi aberto.</p>
+<p>Não esqueça de anexar o vídeo.</p>
+</div>
+
+<script>
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+}
+
+function enviar() {
+  const funcao = funcaoEl.value;
+  const nome = nomeEl.value.trim();
+  const email = emailEl.value.trim();
+  const telefone = telefoneEl.value.trim();
+  const roblox = robloxEl.value.trim();
+  const video = videoEl.files.length;
+  const destino = document.querySelector('input[name="destino"]:checked').value;
+
+  if (funcao === "Nenhum") {
+    alert("Você deve escolher a função Animador.");
+    return;
+  }
+
+  if (!/^\d{11}$/.test(telefone)) {
+    alert("Digite apenas números no telefone (ex: 11912345678).");
+    return;
+  }
+
+  if (!roblox.startsWith("@")) {
+    alert("O nick do Roblox deve começar com @");
+    return;
+  }
+
+  if (video === 0) {
+    alert("É obrigatório enviar um vídeo.");
+    return;
+  }
+
+  const telefoneFinal = "+55 " + telefone;
+
+  const assunto = encodeURIComponent("Inscrição Roblox - Animador");
+  const corpo = encodeURIComponent(
+`⚠️ Anexe o vídeo manualmente neste e-mail.⚠️(Caso contrário, desclassificação)
+
+Nome: ${nome}
+E-mail: ${email}
+Telefone: ${telefoneFinal}
+Nick do Roblox: ${roblox}
+Função: Animador`
+  );
+
+  document.getElementById("formContainer").style.display = "none";
+  document.getElementById("successBox").style.display = "block";
+
+  window.location.href = `mailto:${destino}?subject=${assunto}&body=${corpo}`;
+}
+
+const funcaoEl = document.getElementById("funcao");
+const nomeEl = document.getElementById("nome");
+const emailEl = document.getElementById("email");
+const telefoneEl = document.getElementById("telefone");
+const robloxEl = document.getElementById("roblox");
+const videoEl = document.getElementById("video");
+</script>
+
+</body>
+</html>
